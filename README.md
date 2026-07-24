@@ -2,7 +2,9 @@
 
 > **Thèse** : même le meilleur SOTA ne domine pas partout. On reproduit le benchmark de référence, on y monte les SOTA les plus récents, on **caractérise les domaines** pour router le bon détecteur vers la bonne série — et on mesure ce que la composition rapporte **au-dessus** du SOTA.
 
-Ce dépôt présente la méthodologie et les résultats consolidés du volet **séries temporelles**. Projet frère : [anomaly_tabular](https://github.com/cyril-bgs-dev-tech/anomaly_tabular). Vue d'ensemble : [portfolio](https://cyril-bgs-dev-tech.github.io/Portfolio/projets_research_Sota_AD_TS/).
+Ce dépôt présente la méthodologie et les résultats consolidés du volet **séries temporelles**. Projet frère : [anomaly_tabular](https://github.com/cyril-bgs-dev-tech/anomaly_tabular). Vue d'ensemble : [portfolio](https://cyril-bgs-dev-tech.github.io/Portfolio/anomaly_tsad/).
+
+**📊 Présentation interactive** : [cyril-bgs-dev-tech.github.io/anomaly_tsad](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/) — classements complets, tous les constats, enseignements.
 
 ---
 
