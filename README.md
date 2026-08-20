@@ -1,79 +1,84 @@
-# 🔬 anomaly_tsad — Recherche compositionnelle en détection d'anomalies sur séries temporelles
+# Le SOTA d'un benchmark généralise-t-il hors de son cadre ?
 
-> **Thèse** : même le meilleur SOTA ne domine pas partout. On reproduit le benchmark de référence, on y monte les SOTA les plus récents, on **caractérise les domaines** pour router le bon détecteur vers la bonne série — et on mesure ce que la composition rapporte **au-dessus** du SOTA.
+> On reproduit le benchmark de référence le plus récent du domaine, on y confirme deux modèles
+> publiés au sommet du classement, puis on teste s'ils **tiennent leur rang** sur un corpus étendu
+> — curé par **mécanisme d'anomalie** plutôt que par simple étiquette.
 
-Ce dépôt présente la méthodologie et les résultats consolidés du volet **séries temporelles**. Projet frère : [anomaly_tabular](https://github.com/cyril-bgs-dev-tech/anomaly_tabular). Vue d'ensemble : [portfolio](https://cyril-bgs-dev-tech.github.io/Portfolio/anomaly_tsad/).
+| | | |
+|---|---|---|
+| **1 088** séries admises | **455** scorées sur les 3 systèmes | **VUS-PR** — métrique du benchmark de référence |
+| 50 sources · 18 catégories | comparaison à protocole identique | *point-adjust banni* |
 
-**📊 Présentation interactive** : [cyril-bgs-dev-tech.github.io/anomaly_tsad](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/) — classements complets, tous les constats, enseignements.
+📊 **Présentation complète** : [cyril-bgs-dev-tech.github.io/anomaly_tsad](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/) — classements détaillés, tableaux par catégorie, tous les constats.
+🔗 Projet frère, volet tabulaire : [anomaly_tabular](https://github.com/cyril-bgs-dev-tech/anomaly_tabular)
 
 ---
 
-## 1. L'ancre : TSB-AD, reproduit à l'exact
+## ① Le benchmark de référence — identifié, puis reproduit à l'exact
 
-**TSB-AD** : 870 séries univariées + 200 multivariées (aérospatial, SCADA, serveurs IT, médical, éolien…).
+**TSB-UAD** (Paparrizos et al., VLDB 2022) a été remplacé par **TSB-AD** (Liu & Paparrizos, NeurIPS 2024) : curé, univarié **et** multivarié, et c'est lui qui établit **VUS-PR** comme métrique de référence.
 
-**Rigueur assumée** : **VUS-PR** primaire, **point-adjust banni** (biais documenté), endpoint natif du benchmark, validation LODO par **source** (jamais par série — pas de fuite).
+**Avant toute prétention, le harnais est validé** — on reproduit les détecteurs publiés, au chiffre près :
 
-| Détecteur | Publié | Reproduit | Statut |
-|-----------|--------|-----------|--------|
+| détecteur | publié | reproduit | statut |
+|---|---|---|---|
 | Sub-PCA (U) | 0.4234 | 0.4234 | ✅ **exact** |
 | Sub-KNN (U) | 0.3501 | 0.3501 | ✅ **exact** |
-| POLY (U) | 0.3898 | 0.3899 | ✅ |
-| CNN (M) | 0.313 | 0.3171 | ✅ écart diagnostiqué |
 
-SOTA montés et validés sur RTX 5090 : MOMENT (foundation zero-shot), TranAD, AnomalyTransformer, FITS, Donut, OFA. Blocages documentés : Chronos/TimesFM (environnements isolés), TimesNet (kernel CUDA ↔ Blackwell sm_120).
+**Rigueur assumée** : VUS-PR primaire · **point-adjust banni** (biais documenté) · endpoint natif du benchmark · validation LODO **par source**, jamais par série.
 
-## 2. PaAno (ICLR 2026) monté sur TSB-AD : nouveau #1
+## ② Les champions — deux modèles récents montés sur le protocole officiel
 
-[PaAno](https://arxiv.org/pdf/2410.12261) (représentation par patchs) n'était pas classé sur TSB-AD. Intégré au protocole officiel puis **certifié en pleine résolution** (reproduction conforme au papier : 0.412 vs 0.426 publié sur Eva-M ; runs pleine longueur sur les séries > 250k points) :
+**PaAno** (ICLR 2026) n'était pas classé sur TSB-AD. Intégré au protocole officiel puis certifié en pleine résolution :
 
-| Volet | PaAno (VUS-PR moyen) | Leader publié précédent | Rang |
-|-------|------|------------------------|------|
-| Univarié — 350 séries, 33 méthodes | **0.58** | Sub-PCA 0.42 | 🥇 #1 (rang moyen 7.8, suivant à 12.6) |
-| Multivarié — 180 séries, 24 méthodes | **0.46** | CNN 0.31 | 🥇 #1 (rang moyen 7.3) |
+| volet | PaAno | leader publié précédent | rang |
+|---|---|---|---|
+| Univarié — 350 séries, 33 méthodes | **0.58** | Sub-PCA 0.42 | 🥇 **#1** — rang moyen 7.8, suivant à 12.6 |
+| Multivarié — 180 séries, 24 méthodes | **0.46** | CNN 0.31 | 🥇 **#1** — rang moyen 7.3 |
 
-Classements complets : [`results/paano_ranks_U.csv`](results/paano_ranks_U.csv) · [`results/paano_ranks_M.csv`](results/paano_ranks_M.csv). Un écart pareil au publié impose la paranoïa méthodologique : mêmes splits Eva, protocole officiel, vérification anti-fuite — certification avant tout claim.
+**AxonAD** est monté de la même façon, papier et code officiels vérifiés — et il dépasse lui aussi les meilleurs modèles publiés de TSB-AD.
 
-## 3. Caractérisation des domaines
+Classements complets : [`results/paano_ranks_U.csv`](results/paano_ranks_U.csv) · [`results/paano_ranks_M.csv`](results/paano_ranks_M.csv).
 
-Corpus multivarié caractérisé en **9 domaines applicatifs** + méta-features par série (dimension, périodicité, non-stationnarité, corrélation inter-canaux…).
+## ③ Le corpus étendu — et le filtre qui décide de ce qu'on y admet
 
-**Le champion varie par domaine** : PaAno domine robotique/finance/wearables ; la covariance robuste (Mahalanobis) gagne en SCADA ; le spectral en serveurs/ITops et médical neuro ; la dynamique de corrélation en eau/environnement.
+C'est l'étape qui rend la question testable, et c'est elle qui coûte le plus de travail.
 
-## 4. L'extension par domaines — scores
+**Le critère d'admission n'est pas l'étiquette, c'est la provenance de l'anomalie** :
 
-Routage tuned-domaine (LODO), gains au-dessus du meilleur global :
+| régime | volume | ce que c'est |
+|---|---|---|
+| **Natif** | **262 séries · 25 sources** | anomalie **réellement survenue**, annotée comme telle |
+| **Construit / simulé** | **54 séries · 4 sources** | anomalie **injectée** ou issue d'un simulateur |
 
-| Domaine | Gain LODO (VUS-PR) | Rail gagnant |
-|---------|-------------------:|--------------|
-| Serveurs / ITops | **+0.33** | spectral |
-| Médical cardiaque | **+0.27** | champion covariance |
-| Médical neuro | **+0.11** | Mahalanobis |
+Seul le sous-corpus **natif** porte la revendication de généralisation. Mêmes modèles, mêmes routages — seul le sous-ensemble de séries lu change.
 
-Signal structurant — **le gain croît avec la dimensionnalité** :
+**Et la distinction n'est pas cosmétique** : sur le régime construit, **PaAno s'effondre à 0.138**, alors qu'il domine le natif. Un corpus qui mélange les deux produit une moyenne qui ne décrit aucun des deux.
 
-| Strate | Gain routage | Plafond oracle |
-|--------|-------------:|---------------:|
-| Tout multivarié (d ≥ 2) | −0.01 | +0.16 |
-| Multivarié réel (d ≥ 8) | **+0.03** | +0.18 |
-| Haute dimension (d ≥ 20) | **+0.07** | +0.24 |
+Une **charte** exige au moins 3 sources indépendantes par catégorie. Plusieurs catégories métier ne la satisfont pas encore, et c'est dit page par page.
 
-Les séries quasi-univariées diluent : le routage compositionnel est une stratégie **du multivarié réel**.
+## ④ Ce qui change quand on sort du cadre du papier
 
-## 5. Ce que ça vaut au-dessus d'un système SOTA
+**Le classement ne tient pas.** Sur les catégories natives ajoutées, le champion du benchmark perd la main — l'écart de généralisation est mesuré, pas supposé. Le tableau par catégorie compare AxonAD, PaAno, un rail spectral et notre système, avec l'oracle en plafond.
 
-Même en déployant PaAno partout (#1 absolu), la spécialisation par domaine ajoute jusqu'à **+0.33 VUS-PR** localement, et l'oracle laisse **+0.16 à +0.24** selon la dimension. Le SOTA global est un excellent défaut — pas une stratégie optimale.
+🔴 **Le résultat négatif, et il est central** :
 
-## 6. Prochaines actions
+> **À froid, le routage a priori par catégorie ne bat pas de façon fiable le défaut PaAno.** Le membre optimal est spécifique à la **série**, pas prévisible depuis la seule catégorie.
 
-1. Benchmark & routeur **« multivarié pur »** (d ≥ 8) — là où le signal est démontré
+✅ **Ce qui marche, en revanche** : dès que quelques séries de la source cible sont étiquetées — le scénario réel d'une flotte instrumentée — le **warm-start** devient le levier déployable.
+
+## ⑤ Ce que ces études nous apprennent
+
+- **Le SOTA d'un benchmark n'est pas le SOTA du monde réel.** L'écart observé sur les catégories natives ajoutées est concret.
+- **La complémentarité entre systèmes est réelle et mesurée** : chacun domine des catégories différentes, pas juste en théorie.
+- **Le conditionnement par domaine est le levier qui marche** — pas une architecture plus grosse, ni une fusion moyenne.
+- **La rigueur du protocole change les conclusions** : deux biais silencieux — fuite de découpage temporel, normalisation transductive — ont chacun déplacé des résultats déjà tenus pour acquis.
+- **La donnée native, diverse par mécanisme, reste le vrai goulot** — plus que le modèle.
+
+## Prochaines actions
+
+1. Benchmark et routeur **« multivarié pur »** (d ≥ 8), là où le signal est démontré
 2. Proxy **label-free** de difficulté par série
-3. **Warm-start par source** (jusqu'à +0.44 observé en médical neuro)
-4. Corpus qualité : ≥ 800 séries / ≥ 12 domaines, gates par série
-5. Préenregistrement + réplication séquestrée des claims de routage
-
----
-
-**Statut** : recherche active (2026). Harnais et corpus en cours d'extraction pour publication reproductible. PaAno reste la propriété de ses auteurs ([code officiel](https://arxiv.org/pdf/2410.12261)) — ce projet l'évalue et le compose, il ne le redistribue pas.
-
-📫 cyril.bgs.dev.tech@gmail.com · [Portfolio](https://cyril-bgs-dev-tech.github.io/Portfolio/)
+3. **Warm-start par source**, le levier identifié ci-dessus
+4. Corpus qualité : ≥ 800 séries, ≥ 12 catégories sous charte
+5. Préenregistrement et réplication séquestrée des revendications de routage
