@@ -65,6 +65,16 @@ Une **charte** exige au moins 3 sources indépendantes par catégorie. Plusieurs
 
 > **À froid, le routage a priori par catégorie ne bat pas de façon fiable le défaut PaAno.** Le membre optimal est spécifique à la **série**, pas prévisible depuis la seule catégorie.
 
+🔴 **Et le gain n'existe pas partout — il dépend de la dimension** :
+
+| strate | gain du routage | plafond oracle |
+|---|---:|---:|
+| tout le multivarié (d ≥ 2) | **−0,01** | +0,16 |
+| multivarié réel (d ≥ 8) | **+0,03** | +0,18 |
+| haute dimension (d ≥ 20) | **+0,07** | +0,24 |
+
+Sur **l'ensemble** du multivarié, le routage **ne bat pas** le meilleur modèle seul. Les séries quasi-univariées diluent : le routage compositionnel est une stratégie **du multivarié réel**, et l'écrire autrement serait effacer la strate négative.
+
 ✅ **Ce qui marche, en revanche** : dès que quelques séries de la source cible sont étiquetées — le scénario réel d'une flotte instrumentée — le **warm-start** devient le levier déployable.
 
 ## ⑤ Ce que ces études nous apprennent
