@@ -1,0 +1,10 @@
+categorie,jeux,sources,paano,delta_cold,delta_warm,delta_regime_warm,membre
+aerospatial,78,5,0.332,-0.039,0.022,0.022,PaAno
+serveurs_itops,60,4,0.166,0.296,0.294,0.294,var_res
+industriel_scada,35,5,0.086,-0.005,0.138,0.138,maha
+eolien_solaire,31,4,0.254,-0.13,0.054,0.054,PaAno
+medical_neuro,26,2,0.222,0.44,0.44,0.44,spectral
+robotique_drones,23,1,0.996,0.0,0.0,0.0,PaAno
+finance,19,2,0.525,0.003,-0.026,-0.026,PaAno
+activite_wearables,19,3,0.535,0.0,0.0,0.0,PaAno
+eau_environnement,13,2,0.252,-0.108,0.237,0.237,corr_dyn

@@ -85,6 +85,21 @@ Sur **l'ensemble** du multivarié, le routage **ne bat pas** le meilleur modèle
 - **La rigueur du protocole change les conclusions** : deux biais silencieux — fuite de découpage temporel, normalisation transductive — ont chacun déplacé des résultats déjà tenus pour acquis.
 - **La donnée native, diverse par mécanisme, reste le vrai goulot** — plus que le modèle.
 
+## Reproduire
+
+| fichier | ce qu'il porte |
+|---|---|
+| [`paano_ranks_U.csv`](results/paano_ranks_U.csv) · [`_M.csv`](results/paano_ranks_M.csv) | les classements qui établissent le #1 sur TSB-AD |
+| [`router_scorecard_fullres.csv`](results/router_scorecard_fullres.csv) | **le gain par catégorie**, refait en pleine résolution |
+| [`axonad_vs_paano_fullres_certified.csv`](results/axonad_vs_paano_fullres_certified.csv) | AxonAD contre PaAno, 200 séries certifiées |
+| [`tuned_categorie_v1.csv`](results/tuned_categorie_v1.csv) | la table par catégorie, 401 séries |
+
+⚠️ **Le scorecard a été refait.** Une première version reposait sur un PaAno décimé par un
+plafonnement à 20 000 points ; les classements absolus qui en sortaient étaient des artefacts.
+La version publiée ici est celle en pleine résolution. Les conclusions **relatives** — quel
+membre gagne sur quelle catégorie — ont survécu à la correction ; les chiffres absolus ont
+bougé.
+
 ## Prochaines actions
 
 1. Benchmark et routeur **« multivarié pur »** (d ≥ 8), là où le signal est démontré
