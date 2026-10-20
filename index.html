@@ -174,7 +174,7 @@ AxonAD, papier + code officiels vérifiés.</div>
 par mécanisme d'anomalie. Sur un corpus filtré strictement et organisé par catégorie métier,
 le SOTA du benchmark ne domine plus systématiquement.</div>
 <div class="flow"><b>③ Ouverture.</b> Deux audits méthodologiques (fuite de split temporel,
-normalisation transductive) corrigés et outillés cette session, un séquestre scellé pour
+normalisation transductive) corrigés et outillés, un séquestre scellé pour
 validation future, et une charte de catégories encore à compléter.</div>
 </div><div class="viewwrap" data-v="bench">
 <p class="eyebrow">Benchmark 1 · référence académique</p>
@@ -294,7 +294,7 @@ méthodologiques.</p>
 <p class="eyebrow">Enseignements</p>
 <h1>Ce que ces études <em>nous apprennent</em></h1>
 <p class="lede">Les principes dégagés dans la quête du meilleur score TSAD.</p>
-<div class="lesson"><h4>Aucun détecteur universel</h4><p>La complémentarité entre systèmes est réelle et mesurée : chacun domine sur des catégories différentes, pas juste en théorie.</p></div><div class="lesson"><h4>Le SOTA d'un benchmark n'est pas le SOTA du monde réel</h4><p>L'écart de généralisation observé sur les catégories natives ajoutées est concret, pas une hypothèse.</p></div><div class="lesson"><h4>Le conditionnement par domaine est le levier qui marche</h4><p>Pas une architecture plus grosse, ni une fusion moyenne — la spécialisation par mécanisme d'anomalie.</p></div><div class="lesson"><h4>Le warm-start est le vrai levier déployable</h4><p>À froid, le routage par catégorie ne bat pas le défaut PaAno de façon fiable. Dès que quelques séries de la source cible sont étiquetées (scénario de flotte instrumentée), le routage calibré le bat nettement — réaliste en monitoring réel.</p></div><div class="lesson"><h4>Le choix de métrique compte</h4><p>VUS-PR change les classements par rapport à des métriques ponctuelles naïves — c'est aussi la conclusion du papier TSB-AD.</p></div><div class="lesson"><h4>La rigueur du protocole change les conclusions</h4><p>Deux biais silencieux (split, normalisation) corrigés cette session ont chacun déplacé des résultats déjà considérés acquis.</p></div><div class="lesson"><h4>La donnée native, diverse par mécanisme, reste le vrai goulot</h4><p>Plus que le modèle — plusieurs catégories métier restent sous la charte de 3 sources indépendantes.</p></div>
+<div class="lesson"><h4>Aucun détecteur universel</h4><p>La complémentarité entre systèmes est réelle et mesurée : chacun domine sur des catégories différentes, pas juste en théorie.</p></div><div class="lesson"><h4>Le SOTA d'un benchmark n'est pas le SOTA du monde réel</h4><p>L'écart de généralisation observé sur les catégories natives ajoutées est concret, pas une hypothèse.</p></div><div class="lesson"><h4>Le conditionnement par domaine est le levier qui marche</h4><p>Pas une architecture plus grosse, ni une fusion moyenne — la spécialisation par mécanisme d'anomalie.</p></div><div class="lesson"><h4>Le warm-start est le vrai levier déployable</h4><p>À froid, le routage par catégorie ne bat pas le défaut PaAno de façon fiable. Dès que quelques séries de la source cible sont étiquetées (scénario de flotte instrumentée), le routage calibré le bat nettement — réaliste en monitoring réel.</p></div><div class="lesson"><h4>Le choix de métrique compte</h4><p>VUS-PR change les classements par rapport à des métriques ponctuelles naïves — c'est aussi la conclusion du papier TSB-AD.</p></div><div class="lesson"><h4>La rigueur du protocole change les conclusions</h4><p>Deux biais silencieux (split, normalisation), corrigés en cours d'étude, ont chacun déplacé des résultats déjà considérés acquis.</p></div><div class="lesson"><h4>La donnée native, diverse par mécanisme, reste le vrai goulot</h4><p>Plus que le modèle — plusieurs catégories métier restent sous la charte de 3 sources indépendantes.</p></div>
 <a class="crosslink" href="https://cyril-bgs-dev-tech.github.io/anomaly_tabular/">→ Voir le volet tabulaire</a>
 </div>
 </main>
@@ -306,12 +306,21 @@ function toggleTheme(){
   const c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   r.setAttribute('data-theme', c==='dark'?'light':'dark');
 }
-document.querySelectorAll('.navlink').forEach(n=>n.addEventListener('click',()=>{
-  const v=n.dataset.v;
+/* Une vue par entrée du menu ; l'adresse garde la vue ouverte (#bench, #ext...) pour les liens directs. */
+function showView(v){
+  const n=document.querySelector('.navlink[data-v="'+v+'"]');
+  if(!n)return false;
   document.querySelectorAll('.navlink').forEach(x=>x.classList.toggle('active',x===n));
   document.querySelectorAll('.viewwrap').forEach(x=>x.classList.toggle('active',x.dataset.v===v));
+  return true;
+}
+document.querySelectorAll('.navlink').forEach(n=>n.addEventListener('click',()=>{
+  showView(n.dataset.v);
+  history.replaceState(null,'','#'+n.dataset.v);
   window.scrollTo(0,0);
 }));
+showView(location.hash.slice(1));
+window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));
 /* Sélecteurs segmentés. Un bloc [data-panels] contient 1..n axes (.seg[data-axis]) et autant
    de panneaux [data-panel] que de combinaisons ; la clé est la concaténation des modes actifs
    dans l'ordre des axes ("warm|natif"). Un seul axe -> clé = le mode ("native"). */

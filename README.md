@@ -9,7 +9,16 @@
 | **1 088** séries admises | **455** scorées sur les 3 systèmes | **VUS-PR** — métrique du benchmark de référence |
 | 50 sources · 18 catégories | comparaison à protocole identique | *point-adjust banni* |
 
-📊 **Présentation complète** : [cyril-bgs-dev-tech.github.io/anomaly_tsad](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/) — classements détaillés, tableaux par catégorie, tous les constats.
+### ▶ [Ouvrir la présentation interactive](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/)
+
+[![Présentation interactive, accueil : la question de la généralisation hors du benchmark](assets/apercu-accueil.png)](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/)
+
+| [Notre extension : 18 catégories, AxonAD, PaAno et rail spectral](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#ext) | [Tous les constats, négatifs compris](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#tests) |
+|---|---|
+| [![Notre extension : 18 catégories, AxonAD, PaAno et rail spectral](assets/apercu-extension.png)](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#ext) | [![Tous les constats](assets/apercu-constats.png)](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#tests) |
+
+Chaque vue s'ouvre directement : [benchmark de référence](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#bench) · [extension](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#ext) · [constats](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#tests) · [enseignements](https://cyril-bgs-dev-tech.github.io/anomaly_tsad/#lessons).
+
 🔗 Projet frère, volet tabulaire : [anomaly_tabular](https://github.com/cyril-bgs-dev-tech/anomaly_tabular)
 
 ---
